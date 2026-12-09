@@ -13,11 +13,13 @@
     },
     {
       "matchUpdateTypes": ["minor"],
-      "addLabels": ["minor"]
+      "addLabels": ["minor"],
+      "automerge": true
     },
     {
       "matchUpdateTypes": ["patch"],
-      "addLabels": ["patch"]
+      "addLabels": ["patch"],
+      "automerge": true
     },
     {
       "matchUpdateTypes": ["pin"],
