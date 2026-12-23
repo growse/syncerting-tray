@@ -25,6 +25,8 @@ release:
 install: release
     install -Dm755 target/release/syncerting-tray ~/.local/bin/syncerting-tray
     install -Dm644 resources/syncerting-tray.desktop ~/.config/autostart/syncerting-tray.desktop
+    # ~/.local/bin is not on PATH yet when autostart entries are read at login.
+    sed -i "s|^Exec=.*|Exec=$HOME/.local/bin/syncerting-tray|" ~/.config/autostart/syncerting-tray.desktop
 
 # Verify the crate as crates.io would receive it, without publishing.
 package:

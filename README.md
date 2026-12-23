@@ -122,7 +122,13 @@ by hand:
 ```sh
 install -Dm644 resources/syncerting-tray.desktop \
   ~/.config/autostart/syncerting-tray.desktop
+sed -i "s|^Exec=.*|Exec=$(command -v syncerting-tray)|" \
+  ~/.config/autostart/syncerting-tray.desktop
 ```
+
+The `sed` matters: `Exec` needs the full path, because `~/.local/bin` and
+`~/.cargo/bin` are usually not on `PATH` yet when autostart entries are read at
+login, and an entry whose command cannot be found is silently skipped.
 
 Note this autostarts the *tray*. Syncthing itself is autostarted by its own
 systemd unit, via the "Start Syncthing at Login" toggle.
