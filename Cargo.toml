@@ -15,7 +15,7 @@ include = ["src/**/*", "resources/**/*", "README.md", "LICENSE"]
 [dependencies]
 anyhow = "1.0.104"
 dirs = "7.0.0"
-ksni = "0.3.6"
+ksni = "0.4.0"
 open = "5.4.1"
 resvg = "0.50"
 roxmltree = "0.21.1"
